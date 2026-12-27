@@ -117,6 +117,14 @@ Success returns success=true and data except for standalone health. Both summary
 
 ## Live OpenAI submission samples
 
+### Revised live reliability check
+
+Five paired rounds against the running server on 28 December 2026 (UTC+05) returned **10/10 validated HTTP 200 responses** using gpt-6-luna. Analysis passed 5/5 on the first attempt. Concepts passed 4/5 on the first attempt and 5/5 overall. One concept request took two attempts and 18.26 seconds. No HTTP 502 surfaced. This small run used the same Meta examples each time. See the [round-by-round results](ASSESSMENT-REVIEW.md#revised-live-results).
+
+Run `pnpm eval:live --running` once per round to check both routes on localhost port 32871 without replacing samples. This makes paid requests and prints endpoint status and metadata. A failed check exits nonzero.
+
+### Archived examples
+
 Both saved responses returned HTTP 200 in live mode using gpt-6-luna. Before the recovery change, across seven requests, four passed and three returned HTTP 502 for invalid output. The saved files show successful examples. Latency and usage below cover only those individual requests.
 
 To refresh both files from the running live server on port 32871, use `pnpm eval:live --capture`. This makes paid requests. Both responses must pass before either file is written. A 502 leaves the previous samples in place. Review new copy and check for sensitive content before publishing.

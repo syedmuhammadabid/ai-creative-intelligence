@@ -1,6 +1,6 @@
 # Independent technical assessment
 
-**Both v3 routes passed live integration checks after retries.** Use mock mode for a predictable demonstration. Live generation intermittently failed validation.
+**The revised v3 endpoints passed 10 of 10 live checks.** Nine passed on the first attempt. One concept request succeeded on the second. Use mock mode for a predictable demonstration.
 
 I used the four-page AI Engineer Technical Assessment PDF as the rubric. The PDF leaves classification conflicts to the implementer. I evaluated the documented conservative policy separately from the PDF's explicit formulas, thresholds, fields and routes. Severity below reflects the pre-fix behavior for a local marketing decision-support tool. No route applies spend changes to an ad account. Locations refer to the revised source.
 
@@ -54,7 +54,21 @@ Started the compiled server on a temporary loopback port in mock mode with an em
 
 The original running server reproduced one HTTP 200 and one 502 per endpoint in two further rounds. The rejected text was unavailable. Controlled tests reproduced failures from the phrase “return on ad spend” in an experiment and from invalid concept references. These examples establish failure mechanisms, not the exact content of the historical responses.
 
-The revised prompts make single-line prose and forbidden metric terms explicit. A live schema or policy failure permits one fresh generation within the shared limit of three transport calls. The server logs the field or rejection category without recording generated copy. Replacements must pass the full validation pipeline. Tests exercise successful correction, repeated invalid references, transport exhaustion, refusals and content filtering. The original live captures below predate this change. A live success rate for the revised code remains unverified because only the existing server had credentials.
+The revised prompts make single-line prose and forbidden metric terms explicit. A live schema or policy failure permits one fresh generation within the shared limit of three transport calls. The server logs the field or rejection category without recording generated copy. Replacements must pass the full validation pipeline. Tests exercise successful correction, repeated invalid references, transport exhaustion, refusals and content filtering. The original live captures below predate this change.
+
+## Revised live results
+
+On 28 December 2026 (UTC+05), I submitted five successive pairs of requests to the restarted server on port 32871 after commit 757cc66. Each pair ran concurrently using the same Meta examples as the archived samples. Both routes reported live mode, v3 prompts and gpt-6-luna. The checks validated schemas, five analysis entries and five decisions against the performance endpoint, including classification, priority agreement, spend, ROAS and CPA. Each concept response contained two labelled suggestions with in-scope references.
+
+| Round | Analysis latency (ms) | Analysis attempts | Concept latency (ms) | Concept attempts |
+| ----- | --------------------: | ----------------: | -------------------: | ---------------: |
+| 1     |                 11741 |                 1 |                 9597 |                1 |
+| 2     |                 10929 |                 1 |                 9365 |                1 |
+| 3     |                 11720 |                 1 |                18262 |                2 |
+| 4     |                 10685 |                 1 |                11492 |                1 |
+| 5     |                 10575 |                 1 |                 9665 |                1 |
+
+All ten requests returned HTTP 200 and passed validation. First-attempt success was 100% for analysis and 80% for concepts, or 90% combined. Eleven provider attempts served ten requests. Median provider latency was 10,929 ms for analysis and 9,665 ms for concepts. The response metadata does not specify the exact reason for the extra attempt. No 502 reached the client. This small sample cannot establish a long-term error rate or creative effectiveness.
 
 ## Live OpenAI verification
 

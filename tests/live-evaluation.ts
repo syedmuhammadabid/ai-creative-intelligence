@@ -9,6 +9,7 @@ import { analysisResult, conceptResult, report } from "../src/contracts.js";
 
 if (existsSync(".env")) process.loadEnvFile();
 const capture = process.argv.includes("--capture");
+const running = process.argv.includes("--running");
 function localApp() {
   const parsed = config.safeParse(process.env);
   if (!parsed.success || parsed.data.AI_MODE !== "live")
@@ -17,7 +18,7 @@ function localApp() {
     );
   return createApp(parsed.data);
 }
-const api = request(capture ? "http://127.0.0.1:32871" : localApp());
+const api = request(capture || running ? "http://127.0.0.1:32871" : localApp());
 const data = report.parse(
   (await api.get("/api/creatives/performance?platform=meta").expect(200)).body
     .data,
@@ -36,6 +37,7 @@ const results = await Promise.allSettled([
     assert.equal(output.metadata.mode, "live");
     assert.equal(output.metadata.promptVersion, "analysis-v3");
     assert.equal(output.insights.length, ids.size);
+    assert.equal(output.budgetRecommendations.length, ids.size);
     for (const row of data.creatives) {
       const insight = output.insights.find(
         (i) => i.creativeId === row.creativeId,
@@ -70,10 +72,13 @@ const results = await Promise.allSettled([
     return { metadata: output.metadata, body: r.body };
   })(),
 ]);
-for (const result of results) {
-  if (result.status === "fulfilled") console.log(result.value.metadata);
+for (const [index, result] of results.entries()) {
+  const endpoint = index === 0 ? "analysis" : "concepts";
+  if (result.status === "fulfilled")
+    console.log(endpoint, 200, JSON.stringify(result.value.metadata));
   else {
     console.error(
+      endpoint,
       "HTTP status",
       result.reason.status ??
         result.reason.response?.status ??
