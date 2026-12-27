@@ -198,6 +198,20 @@ test("Retry-After honors HTTP dates and falls back only for invalid headers", as
     const wait = vi.fn(async () => {});
     await new OpenAI(c, send, wait).generate(task, analysis);
     expect(wait.mock.calls).toEqual([[5000], [600]]);
+    const refusal = vi.fn(async () =>
+      Response.json({
+        choices: [
+          {
+            finish_reason: "stop",
+            message: { refusal: "declined", content: "{}" },
+          },
+        ],
+      }),
+    );
+    await expect(
+      generate(task, new OpenAI(c, refusal), "live", 2),
+    ).rejects.toMatchObject({ status: 502 });
+    expect(refusal).toHaveBeenCalledTimes(1);
     const blocked = vi.fn(async () =>
       limited(new Date(now + 60000).toUTCString()),
     );
@@ -252,4 +266,60 @@ test("the live wire contract rejects injected metrics, unknown IDs and forbidden
     2,
   );
   expect(result.concepts?.[0].supportingCreativeIds).toContain("CR-001");
+});
+
+test("regenerate a rejected experiment once without echoing its contents", async () => {
+  const bad = structuredClone(proposal);
+  bad.decisions[0].experiment =
+    "Compare private-marker using return on ad spend.";
+  const send = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(envelope(bad))
+    .mockResolvedValueOnce(envelope(proposal));
+  const result = await generate(task, new OpenAI(c, send), "live", 2);
+  expect(result.metadata.attempts).toBe(2);
+  const request = String(send.mock.calls[1][1]?.body);
+  expect(request).toContain("decisions.experiment");
+  expect(request).not.toContain("private-marker");
+  expect("insights" in result && result.insights[0].experiment).toBe(
+    proposal.decisions[0].experiment,
+  );
+});
+test("concept recovery still rejects invented references and stops after one regeneration", async () => {
+  const good = await mock.generate(ideas);
+  const send = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(envelope({ concepts: [] }))
+    .mockResolvedValueOnce(envelope(good));
+  expect(
+    (await generate(ideas, new OpenAI(c, send), "live", 2)).metadata.attempts,
+  ).toBe(2);
+  const bad = structuredClone(good) as {
+    concepts: { supportingCreativeIds: string[] }[];
+  };
+  bad.concepts[0].supportingCreativeIds = ["CR-999"];
+  const repeat = vi.fn(async () => envelope(bad));
+  await expect(
+    generate(ideas, new OpenAI(c, repeat), "live", 2),
+  ).rejects.toMatchObject({ status: 502 });
+  expect(repeat).toHaveBeenCalledTimes(2);
+});
+test("transport and validation share the cap and never regenerate a filtered answer", async () => {
+  const offline = () => new Response(null, { status: 503 });
+  const send = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(offline())
+    .mockResolvedValueOnce(envelope({}))
+    .mockResolvedValueOnce(offline());
+  await expect(
+    generate(task, new OpenAI(c, send, async () => {}), "live", 2),
+  ).rejects.toMatchObject({ status: 503 });
+  expect(send).toHaveBeenCalledTimes(3);
+  const blocked = vi.fn(async () =>
+    Response.json({ choices: [{ finish_reason: "content_filter" }] }),
+  );
+  await expect(
+    generate(task, new OpenAI(c, blocked), "live", 2),
+  ).rejects.toMatchObject({ status: 502 });
+  expect(blocked).toHaveBeenCalledTimes(1);
 });

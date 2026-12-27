@@ -18,8 +18,26 @@ export type ProviderStats = {
 };
 export type Observer = (stats: ProviderStats) => void;
 export interface Provider {
-  generate(task: Task, schema: z.ZodType, observe?: Observer): Promise<unknown>;
+  generate(
+    task: Task,
+    schema: z.ZodType,
+    observe?: Observer,
+    recovery?: Recovery,
+  ): Promise<unknown>;
 }
-export function invalid(): never {
-  throw new Failure(502, "INVALID_AI_OUTPUT");
+export type Recovery = { used: number; reason: string };
+export class InvalidOutput extends Failure {
+  constructor(readonly reason: string) {
+    super(502, "INVALID_AI_OUTPUT");
+  }
+}
+export function invalid(reason = "decision_policy"): never {
+  throw new InvalidOutput(reason);
+}
+export function schemaFailure(error: z.ZodError): never {
+  // Only schema-defined path components, never provider values or issue messages.
+  const issue = error.issues[0];
+  return invalid(
+    issue.path.filter((k) => typeof k === "string").join(".") || "schema",
+  );
 }

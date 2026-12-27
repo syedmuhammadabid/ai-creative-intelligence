@@ -117,7 +117,7 @@ Success returns success=true and data except for standalone health. Both summary
 
 ## Live OpenAI submission samples
 
-Both saved responses returned HTTP 200 in live mode using gpt-6-luna. Across seven requests, four passed and three returned HTTP 502 for invalid output. The saved files show successful examples. Latency and usage below cover only those individual requests.
+Both saved responses returned HTTP 200 in live mode using gpt-6-luna. Before the recovery change, across seven requests, four passed and three returned HTTP 502 for invalid output. The saved files show successful examples. Latency and usage below cover only those individual requests.
 
 To refresh both files from the running live server on port 32871, use `pnpm eval:live --capture`. This makes paid requests. Both responses must pass before either file is written. A 502 leaves the previous samples in place. Review new copy and check for sensitive content before publishing.
 
@@ -161,7 +161,7 @@ Concepts require the requested count, distinct titles and hooks, and unique in-s
 
 - Requests carry X-Request-ID. Pino logs method, status, latency, provider operations and safe validation diagnostics. Use requestId to correlate [validation errors](samples/error.json) and [invalid counts](samples/invalid-count.json).
 - HTTP 400 malformed JSON, 404 route or selection missing, 413 over 16 KiB, 415 unsupported encoding, 422 invalid parameters, 429 local throttle, 500 unexpected error, 502 invalid provider output, 503 unavailable provider including credentials or exhausted upstream throttling, 504 timeout.
-- At most three attempts for network failures, timeouts, 408, 429 and server errors. Delays start at 300 and 600 ms. Longer numeric or HTTP-date Retry-After values up to five seconds are honored. Larger values fail fast. Permanent client errors and invalid output fail immediately. The timeout applies separately to each attempt. The default retry schedule can occupy a request for over two minutes.
+- At most three attempts for network failures, timeouts, 408, 429 and server errors. Delays start at 300 and 600 ms. Longer numeric or HTTP-date Retry-After values up to five seconds are honored. Larger values fail fast. Permanent client errors, refusals, filtered completions and unreadable envelopes fail immediately. For a schema or policy rejection in live mode, the service requests one fresh generation if the shared three-attempt limit permits. The correction includes only the failed field or category. Every validation runs again. Repeated invalid output returns 502. Regeneration can incur additional charges. Attempts and latency cover the whole operation, while usage describes the final response only. The timeout applies separately to each attempt. The default retry schedule can occupy a request for over two minutes.
 - Local trusted reviewers only. No authentication. Helmet, CORS and process-local throttling are insufficient for public hosting. Keep private information out of briefs. Prompt isolation and pattern checks reduce injection risk but cannot prove natural-language accuracy, originality, compliance or immunity to manipulation. Review text before use and render as plain text.
 - Snapshot data lacks time series, margins and experimental controls. Future work could add time-window comparisons, human approval tracking, authenticated access and shared rate limits if the trust boundary expands.
 
