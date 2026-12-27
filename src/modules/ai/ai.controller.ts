@@ -21,6 +21,10 @@ export function aiController(
       "generating",
     );
     const data = await runJob(job, rows, config, provider);
+    log.info(
+      { requestId: res.locals.requestId, kind: job.kind, ...data.metadata },
+      "generation validated",
+    );
     res.json({ success: true, data });
   }
   return {

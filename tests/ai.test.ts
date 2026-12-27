@@ -42,6 +42,7 @@ const proposal = {
   decisions: ["hold", "reduce", "scale", "wait", "protect"].map(
     (optionId, i) => ({
       optionId,
+      experiment: "Compare a new opening with a control and monitor CPA.",
       creativeId: report.creatives[i].creativeId,
       priority: "medium",
       confidence: "low",

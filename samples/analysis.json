@@ -12,6 +12,7 @@
         },
         "classification": "winning",
         "observation": "Both targets met above the scaling ceiling",
+        "experiment": "Compare a new opening with the current hook in a matched audience. Monitor CPA and ROAS for signs of fatigue.",
         "recommendation": "Protect the baseline and test a small increase against an unchanged audience."
       },
       {
@@ -23,6 +24,7 @@
         },
         "classification": "underperforming",
         "observation": "ROAS below target. CPA above target",
+        "experiment": "Test an earlier product reveal against the current opening with the same audience. Compare purchases per click.",
         "recommendation": "Reduce exposure and retest with a product-led opening."
       },
       {
@@ -34,6 +36,7 @@
         },
         "classification": "scaling_opportunity",
         "observation": "Both targets met at or below the scaling ceiling",
+        "experiment": "Keep the original creative as a control and test a broader audience. Watch whether ROAS holds as reach grows.",
         "recommendation": "Test a gradual increase while watching acquisition costs for deterioration."
       },
       {
@@ -45,6 +48,7 @@
         },
         "classification": "insufficient_data",
         "observation": "Below minimum impressions. Below minimum evaluation spend",
+        "experiment": "Keep delivery conditions stable and collect more observations before drawing a conclusion. Monitor purchases and reach.",
         "recommendation": "Collect more impressions and spend history before judging efficiency."
       },
       {
@@ -56,6 +60,7 @@
         },
         "classification": "winning",
         "observation": "Both targets met above the scaling ceiling",
+        "experiment": "Compare a new opening with the current hook in a matched audience. Monitor CPA and ROAS for signs of fatigue.",
         "recommendation": "Protect the baseline and test a small increase against an unchanged audience."
       }
     ],
@@ -126,7 +131,11 @@
     ],
     "metadata": {
       "mode": "mock",
-      "promptVersion": "analysis-v2"
+      "promptVersion": "analysis-v3",
+      "latencyMs": 3,
+      "attempts": 1,
+      "model": null,
+      "usage": null
     },
     "thresholds": {
       "targetRoas": 3,

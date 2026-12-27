@@ -1,3 +1,5 @@
+import { z } from "zod";
+import { failure } from "../src/contracts.js";
 import {
   createIcons,
   LayoutDashboard,
@@ -93,7 +95,30 @@ export function photo(id: string) {
   const i = Number(id.slice(3)) - 1;
   return `<span class="photo" style="background-position:${(i % 5) * 25}% ${Math.floor(i / 5) * 100}%"></span>`;
 }
-export async function api(path: string, body?: object) {
+export const settings = z.object({
+  paths: z.object({
+    "/api/ai/generate-concepts": z.object({
+      post: z.object({
+        requestBody: z.object({
+          content: z.object({
+            "application/json": z.object({
+              schema: z.object({
+                properties: z.object({
+                  conceptCount: z.object({ maximum: z.int().positive() }),
+                }),
+              }),
+            }),
+          }),
+        }),
+      }),
+    }),
+  }),
+});
+export async function api<T>(
+  path: string,
+  schema: z.ZodType<T>,
+  body?: object,
+): Promise<T> {
   const response = await fetch(
     path,
     body
@@ -104,16 +129,28 @@ export async function api(path: string, body?: object) {
         }
       : {},
   );
-  const json = await response.json();
-  if (!response.ok)
+  const json: unknown = await response.json();
+  if (!response.ok) {
+    const parsed = failure.safeParse(json);
+    if (!parsed.success) throw Error("Request failed · " + response.status);
+    const { error, requestId } = parsed.data;
     throw Error(
-      (json.error?.message ?? "Request failed") +
+      error.message +
         " · " +
         response.status +
         " " +
-        (json.error?.details ?? [])
-          .map((d: { field: string }) => d.field)
-          .join(", "),
+        error.details.map((d) => d.field).join(", ") +
+        " · " +
+        requestId,
     );
-  return json.data ?? json;
+  }
+  const envelope = z
+    .object({ success: z.literal(true), data: z.unknown() })
+    .safeParse(json);
+  const parsed = schema.safeParse(
+    path.startsWith("/api/") ? envelope.data?.data : json,
+  );
+  if (!parsed.success)
+    throw Error("Unexpected response format. Refresh and try again.");
+  return parsed.data;
 }

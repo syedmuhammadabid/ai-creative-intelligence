@@ -28,3 +28,7 @@ Paths below are relative to the project root. The tests use the local dataset an
 ## Implementation notes
 
 The workspace initially held only a reference prompt. Node 24 and pnpm were available. TypeScript 6 was selected for typescript-eslint compatibility. Domain tests preceded provider and HTTP integration. After integrating both providers, the tests exercised the actual Express pipeline and a simulated OpenAI transport. The compiled service was checked separately on loopback. The dashboard in ui/ uses the same HTTP endpoints. Browser tests are in browser/dashboard.e2e.ts.
+
+## Current v3 evidence
+
+[Claim and provider tests](tests/evaluation.test.ts) cover contradictory summaries, mock outputs and telemetry isolation. [Live checks](tests/live-evaluation.ts) require credentials. The stored live samples document v2. [Dashboard tests](browser/dashboard.e2e.ts) exercise the typed client, including malformed responses. See the [mock walkthrough](demo/adscope.mp4).

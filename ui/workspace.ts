@@ -1,5 +1,5 @@
-import type { z } from "zod";
-import type { analysis, concepts } from "../src/modules/ai/schemas.js";
+import { z } from "zod";
+import { analysisResult, conceptResult } from "../src/contracts.js";
 import {
   api,
   badge,
@@ -13,8 +13,27 @@ import {
   usd,
   type Row,
 } from "./shared.js";
-type Analysis = z.infer<typeof analysis> & { notice: string };
-type Concept = z.infer<typeof concepts>["concepts"][number] & { label: string };
+// Support an already-running v2 server while the bundled dashboard is updated.
+const legacyMetadata = z.object({
+  mode: z.enum(["mock", "live"]),
+  promptVersion: z.enum(["analysis-v2", "concepts-v2"]),
+});
+const legacyInsights = analysisResult.shape.insights.element
+  .omit({ experiment: true })
+  .extend({ experiment: z.undefined().optional() });
+const analysisResponse = z.union([
+  analysisResult,
+  analysisResult.extend({
+    metadata: legacyMetadata,
+    insights: z.array(legacyInsights).min(1),
+  }),
+]);
+const conceptResponse = z.union([
+  conceptResult,
+  conceptResult.extend({ metadata: legacyMetadata }),
+]);
+type Analysis = z.infer<typeof analysisResponse>;
+type Concept = z.infer<typeof conceptResult>["concepts"][number];
 function insights(data: Analysis, names: Map<string, string>) {
   const rank = { high: 0, medium: 1, low: 2 };
   return `<section class="summary"><h2>${icon("sparkles")} Performance summary</h2><p>${esc(data.summary[0].toUpperCase() + data.summary.slice(1))}</p><p>${esc(data.notice)}</p></section>${data.insights
@@ -23,7 +42,7 @@ function insights(data: Analysis, names: Map<string, string>) {
       const b = data.budgetRecommendations.find(
         (x) => x.creativeId === i.creativeId,
       )!;
-      return `<section><div class="row split"><div class="row">${photo(i.creativeId)}<div><h2>${esc(names.get(i.creativeId)!)}</h2><small>${i.creativeId} · ${i.priority} priority</small></div></div>${badge(i.classification)}</div><div class="evidence">Spend ${usd(b.currentSpend)} &nbsp; · &nbsp; ROAS ${rate(i.evidence.roas)} &nbsp; · &nbsp; CPA ${usd(i.evidence.cpa, 2)}</div><p>${esc(i.observation)}</p><h3>${esc(i.recommendation)}</h3><details><summary>Budget guidance · ${b.action.replaceAll("_", " ")}</summary><p>${esc(b.rationale)}</p><small>Confidence: ${b.confidence} · Priority: ${b.priority}</small></details></section>`;
+      return `<section><div class="row split"><div class="row">${photo(i.creativeId)}<div><h2>${esc(names.get(i.creativeId)!)}</h2><small>${i.creativeId} · ${i.priority} priority</small></div></div>${badge(i.classification)}</div><div class="evidence">Spend ${usd(b.currentSpend)} &nbsp; · &nbsp; ROAS ${rate(i.evidence.roas)} &nbsp; · &nbsp; CPA ${usd(i.evidence.cpa, 2)}</div><p>${esc(i.observation)}</p><h3>${esc(i.recommendation)}</h3>${i.experiment ? "<p><strong>Test hypothesis</strong> · " + esc(i.experiment) + "</p>" : ""}<details><summary>Budget guidance · ${b.action.replaceAll("_", " ")}</summary><p>${esc(b.rationale)}</p><small>Confidence: ${b.confidence} · Priority: ${b.priority}</small></details></section>`;
     })
     .join(
       "",
@@ -77,28 +96,42 @@ export function initAI(rows: Row[], mock: boolean, max = 10) {
       results.innerHTML =
         "<section>Generating and checking evidence…</section>";
       try {
-        const data = await api(
-          "/api/ai/" + (studio ? "generate-concepts" : "analyze"),
-          payload,
-        );
-        results.innerHTML = studio
-          ? conceptsView(data.concepts, names)
-          : insights(data, names);
-        results.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(
-          (b) =>
-            (b.onclick = async () => {
-              try {
-                await navigator.clipboard.writeText(
-                  Object.entries(data.concepts[Number(b.dataset.copy)])
-                    .map(([k, v]) => k + ": " + v)
-                    .join("\n"),
-                );
-                b.textContent = "Copied";
-              } catch {
-                b.textContent = "Clipboard unavailable";
-              }
-            }),
-        );
+        const data = studio
+          ? await api("/api/ai/generate-concepts", conceptResponse, payload)
+          : await api("/api/ai/analyze", analysisResponse, payload);
+        const m = data.metadata;
+        const stats = !("latencyMs" in m)
+          ? [m.mode, m.promptVersion]
+          : [
+              m.model ?? (m.mode === "live" ? "OpenAI" : "Mock AI"),
+              m.promptVersion,
+              m.latencyMs + " ms",
+              m.usage ? m.usage.total_tokens + " tokens" : "",
+              m.attempts > 1 ? m.attempts + " attempts" : "",
+            ].filter(Boolean);
+        results.innerHTML =
+          "<small>" +
+          esc(stats.join(" · ")) +
+          "</small>" +
+          ("concepts" in data
+            ? conceptsView(data.concepts, names)
+            : insights(data, names));
+        if ("concepts" in data)
+          results.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(
+            (b) =>
+              (b.onclick = async () => {
+                try {
+                  await navigator.clipboard.writeText(
+                    Object.entries(data.concepts[Number(b.dataset.copy)])
+                      .map(([k, v]) => k + ": " + v)
+                      .join("\n"),
+                  );
+                  b.textContent = "Copied";
+                } catch {
+                  b.textContent = "Clipboard unavailable";
+                }
+              }),
+          );
         icons();
       } catch (error) {
         results.innerHTML = `<section role="alert"><h2>Unable to complete request</h2><p>${esc(String(error))}</p><p>Check the brief or try again later.</p></section>`;

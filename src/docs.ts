@@ -1,17 +1,18 @@
+import {
+  report,
+  failure,
+  health,
+  analysisResult,
+  conceptResult,
+  success,
+} from "./contracts.js";
 import { readFileSync, existsSync } from "node:fs";
 function sample(name: string) {
   const path = new URL("../samples/" + name + ".json", import.meta.url);
   return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : undefined;
 }
 import { z } from "zod";
-import {
-  analysis,
-  analysisInput,
-  conceptInput,
-  concepts,
-} from "./modules/ai/schemas.js";
-import { category } from "./modules/creatives/classification.service.js";
-import { totals, raw, platform } from "./modules/creatives/metrics.service.js";
+import { analysisInput, conceptInput } from "./modules/ai/schemas.js";
 import { query } from "./modules/creatives/creative.service.js";
 export const brief = {
   product: "Premium Performance Polo Shirt",
@@ -27,62 +28,10 @@ export const goal = {
   targetRoas: 3,
   targetCpa: 30,
 };
-const n = z.number(),
-  s = z.string(),
-  ratio = n.nullable();
-const measures = {
-  ctr: ratio,
-  cpa: ratio,
-  cpc: ratio,
-  cpm: ratio,
-  conversionRate: ratio,
-  roas: ratio,
-};
-const summary = totals.extend({ ...measures, currency: z.literal("USD") });
-const thresholds = z.object({
-  targetRoas: n,
-  targetCpa: n,
-  minImpressions: n,
-  minEvaluationSpend: n,
-  scalingSpendCeiling: n,
-});
-const metadata = z.object({ mode: z.enum(["mock", "live"]), promptVersion: s });
-const report = z.object({
-  summary,
-  platformSummary: z.partialRecord(platform, summary),
-  creatives: z.array(
-    z.object({
-      ...raw.shape,
-      ...measures,
-      classification: category,
-      reasons: z.array(s),
-      thresholds,
-      sufficientData: z.boolean(),
-    }),
-  ),
-  metadata: z.object({
-    totalCreatives: n,
-    filteredCreatives: n,
-    platform: platform.nullable(),
-    sortBy: s.nullable(),
-    order: s.nullable(),
-  }),
-});
-const failure = z.object({
-  success: z.literal(false),
-  requestId: s,
-  error: z.object({
-    code: s,
-    message: s,
-    details: z.array(z.object({ field: s, issue: s })),
-  }),
-});
 function content(schema: z.ZodType, example?: unknown) {
   const json = z.toJSONSchema(schema, { target: "openapi-3.0" });
   return { "application/json": { schema: json, example } };
 }
-const success = (data: z.ZodType) =>
-  z.object({ success: z.literal(true), data });
 function responses(schema: z.ZodType, codes: number[], name: string) {
   return {
     200: { description: "Success", content: content(schema, sample(name)) },
@@ -146,20 +95,7 @@ export function docs(max: number) {
       "/health": {
         get: {
           summary: "Check application and dataset without calling AI",
-          responses: responses(
-            z.object({
-              status: s,
-              timestamp: s,
-              services: z.object({
-                application: s,
-                dataset: s,
-                ai: s,
-                availability: s,
-              }),
-            }),
-            [500],
-            "health",
-          ),
+          responses: responses(health, [500], "health"),
         },
       },
       "/api/creatives/performance": {
@@ -178,18 +114,13 @@ export function docs(max: number) {
         "Interpret performance",
         analysisInput,
         goal,
-        analysis.extend({ metadata, thresholds, notice: s }),
+        analysisResult,
       ),
       "/api/ai/generate-concepts": post(
         "Propose untested creative ideas",
         conceptInput(max),
         { ...brief, conceptCount: Math.min(max, 2) },
-        concepts.extend({
-          metadata,
-          concepts: z.array(
-            concepts.shape.concepts.element.extend({ label: s }),
-          ),
-        }),
+        conceptResult,
       ),
     },
   };

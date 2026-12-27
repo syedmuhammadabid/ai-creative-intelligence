@@ -50,3 +50,18 @@ test("generate recommendations and concepts", async ({ page }, info) => {
     390,
   );
 });
+
+test("reject malformed analysis before rendering it", async ({ page }) => {
+  await page.route("**/api/ai/analyze", (route) =>
+    route.fulfill({
+      json: { success: true, data: { summary: "Unverified output" } },
+    }),
+  );
+  await page.goto("/#insights");
+  await expect(page.getByRole("alert")).toContainText(
+    "Unexpected response format",
+  );
+  await expect(page.locator("#insights")).not.toContainText(
+    "Unverified output",
+  );
+});

@@ -1,3 +1,4 @@
+import { promisesOutcome } from "./claims.js";
 import { z } from "zod";
 import { format, platform } from "../creatives/metrics.service.js";
 import { category } from "../creatives/classification.service.js";
@@ -31,7 +32,7 @@ const prose = z
   .min(1)
   .max(1800)
   .refine(safeText)
-  .refine((s) => !/guaranteed profit/i.test(s));
+  .refine((s) => !promisesOutcome(s));
 const qualitative = prose.refine(
   (s) =>
     !/[\p{N}$%€£]|\b(?:double|triple|twice|half|thousand|hundred|unlimited|percent|dollars|profitable)\b/iu.test(
@@ -44,6 +45,12 @@ const interpretation = qualitative.refine(
       s,
     ),
 );
+export const experiment = interpretation
+  .min(20)
+  .max(500)
+  .refine(
+    (s) => !/(?:budget|spend|funding|investment|allocation|scale up)/i.test(s),
+  );
 const evidence = z.strictObject({
   roas: z.number().nullable(),
   cpa: z.number().nullable(),
@@ -61,6 +68,7 @@ export const analysis = z.strictObject({
         ...shared,
         classification: category,
         observation: qualitative,
+        experiment: experiment,
         recommendation: qualitative,
       }),
     )
@@ -79,8 +87,11 @@ export const analysis = z.strictObject({
   risks: z.array(interpretation).min(1),
 });
 export function safeCopy(s: string) {
-  return !/\b(?:roas|cpa|ctr|cpm|cpc|conversion rate|return on ad spend|cost per acquisition|click.through rate|guaranteed (?:results|profit)|proven (?:sales|performance|return))\b|\p{N}\s*(?:%|[×x]\b|(?:sales|orders|purchases|clicks|impressions|conversions)\b)|[$€£]\s*\p{N}/iu.test(
-    s.normalize("NFKC"),
+  return (
+    !promisesOutcome(s) &&
+    !/\b(?:roas|cpa|ctr|cpm|cpc|conversion rate|return on ad spend|cost per acquisition|click.through rate|guaranteed (?:results|profit)|proven (?:sales|performance|return))\b|\p{N}\s*(?:%|[×x]\b|(?:sales|orders|purchases|clicks|impressions|conversions)\b)|[$€£]\s*\p{N}/iu.test(
+      s.normalize("NFKC"),
+    )
   );
 }
 const copy = prose.refine(safeCopy);

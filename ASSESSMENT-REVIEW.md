@@ -1,6 +1,6 @@
 # Independent technical assessment
 
-**Verdict — ready for a supervised local interview in mock or live mode.** Both live OpenAI routes passed the assessment examples. The strongest evidence combines independent arithmetic checks, rejection of fabricated structured decisions and successful live responses. The approved strategy list limits the model's freedom. The examples demonstrate integration on one brief, without establishing general model quality or business impact.
+**Ready for a supervised mock demonstration.** The current v3 build still needs a paid integration check. The running v2 server passed both live examples.
 
 I used the four-page AI Engineer Technical Assessment PDF as the rubric. The PDF leaves classification conflicts to the implementer. I evaluated the documented conservative policy separately from the PDF's explicit formulas, thresholds, fields and routes. Severity below reflects the pre-fix behavior for a local marketing decision-support tool. No route applies spend changes to an ad account. Locations refer to the revised source.
 
@@ -52,6 +52,10 @@ Started the compiled server on a temporary loopback port in mock mode with an em
 
 ## Live OpenAI verification
 
+The table records archived v2 samples. A repeat live check on the running v2 server returned HTTP 200 twice. Five Meta decisions matched the performance data. CR-010 received a hold this time, illustrating variation within policy. Both generated concepts used valid references and carried untested labels.
+
+The revised v3 process lacked a key. Run `pnpm eval:live` with local credentials before claiming live compatibility. Repeat across briefs and have reviewers independently rate relevance, evidence and testability. Record disagreements and rejected responses. No conversion lift has been established.
+
 I submitted the Swagger examples to the existing local server on port 32871. Both responses returned HTTP 200 and reported live mode. I saved the complete application response bodies as formatted JSON and compared the parsed files with the original responses. No request headers or credentials are included. These are fresh captures, so they can differ from earlier runs.
 
 | Endpoint and artifact                                        | Input                                                                                       | Verified result                                                                                                                                                                                                   |
@@ -69,11 +73,11 @@ In a separate check on the live server, a synthetic password assignment and a ze
 
 | PDF weight                                  | Assessment                                                                                                                                                                                                                                                             |
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TypeScript 15% and architecture 15%         | Strict build passes. Routes, typed validation, services and transports are separate. The injected provider supports independent testing. The dashboard relies on a trusted API shape and has lighter type checking at its fetch boundary.                              |
+| TypeScript 15% and architecture 15%         | Strict build passes. Routes, typed validation, services and transports are separate. The injected provider supports independent testing. Shared Zod contracts validate dashboard responses at runtime.                                                                 |
 | AI and prompting 25%                        | Structured decisions and evidence provenance are defensible. Both live examples passed schema and evidence checks. General adherence and usefulness remain unmeasured. Model-written summaries and concepts can still contain unsupported natural-language assertions. |
 | Processing 20%                              | Strong on the supplied dataset and tested boundaries. Monetary limits and the custom classification policy should be explained during review.                                                                                                                          |
 | Validation, security and error handling 10% | Suitable for trusted local review. Input filters and prompt separation reduce exposure. They cannot guarantee secrecy or prevent every instruction-following failure. No public deployment assessment was conducted.                                                   |
-| Testing 10%                                 | 46 Vitest tests across six files and two Playwright flows passed. V8 measured 100% statements, branches, functions and lines for 25 backend files. This excludes browser code and external services.                                                                   |
+| Testing 10%                                 | 71 Vitest tests across seven files and three Playwright flows passed. V8 measured 100% statements, branches, functions and lines for 27 backend files. This excludes browser code and external services.                                                               |
 | Documentation and demo 5%                   | README, Swagger, HTTP collection and sample responses support a live walkthrough. Repository access and submission recording were outside this review.                                                                                                                 |
 
 Reproduce with the README setup, then run `npm run typecheck`, `npm run lint`, `npm run format`, `npm run build`, `npm run test` and `npm run test:ui`. The build and browser scripts also invoke pnpm. The automated suite is offline with respect to OpenAI. The separate live checks did not assess production traffic, load, dependency vulnerabilities or deployment.

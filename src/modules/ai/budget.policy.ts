@@ -77,6 +77,7 @@ export const plan = z.strictObject({
       z.strictObject({
         creativeId: z.string(),
         optionId: z.enum(Object.keys(strategies)),
+        experiment: output.shape.insights.element.shape.experiment,
         priority: output.shape.insights.element.shape.priority,
         confidence: output.shape.budgetRecommendations.element.shape.confidence,
       }),
@@ -94,6 +95,7 @@ export function expandPlan(
   for (const {
     creativeId,
     optionId,
+    experiment,
     priority,
     confidence,
   } of proposal.decisions) {
@@ -109,6 +111,7 @@ export function expandPlan(
       ...common,
       classification: row.classification,
       observation,
+      experiment,
       recommendation: choice.recommendation,
     });
     budgetRecommendations.push({

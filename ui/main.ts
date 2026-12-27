@@ -1,4 +1,9 @@
 import {
+  health as healthSchema,
+  report as performanceSchema,
+} from "../src/contracts.js";
+import { settings } from "./shared.js";
+import {
   api,
   badge,
   el,
@@ -103,6 +108,7 @@ async function load() {
     const data: Report = await api(
       "/api/creatives/performance" +
         (platform.value ? "?platform=" + platform.value : ""),
+      performanceSchema,
     );
     if (version !== revision) return;
     rows = data.creatives;
@@ -238,9 +244,9 @@ route();
 icons();
 load();
 Promise.all([
-  api("/health"),
-  api("/api/creatives/performance"),
-  api("/openapi.json"),
+  api("/health", healthSchema),
+  api("/api/creatives/performance", performanceSchema),
+  api("/openapi.json", settings),
 ])
   .then(([health, data, spec]) => {
     const mock = health.services.ai === "mock";

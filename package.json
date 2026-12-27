@@ -15,7 +15,9 @@
     "test": "vitest run --coverage",
     "samples": "tsx tests/samples.ts",
     "ui": "esbuild ui/main.ts ui/theme.css --external:/creatives.png --bundle --minify --loader:.woff2=file --outdir=public/assets",
-    "test:ui": "playwright test browser/dashboard.e2e.ts --config=browser/playwright.config.ts"
+    "test:ui": "playwright test browser/dashboard.e2e.ts --config=browser/playwright.config.ts",
+    "eval:ai": "vitest run tests/evaluation.test.ts --reporter=verbose",
+    "eval:live": "tsx tests/live-evaluation.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "6.0.0",

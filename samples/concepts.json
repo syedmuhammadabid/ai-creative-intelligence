@@ -3,7 +3,11 @@
   "data": {
     "metadata": {
       "mode": "mock",
-      "promptVersion": "concepts-v2"
+      "promptVersion": "concepts-v3",
+      "latencyMs": 6,
+      "attempts": 1,
+      "model": null,
+      "usage": null
     },
     "concepts": [
       {

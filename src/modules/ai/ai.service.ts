@@ -1,8 +1,14 @@
+import { contradicts } from "./claims.js";
 import { guidance } from "./budget.policy.js";
 import { Failure } from "../../utils/failure.js";
 import { prompts } from "./prompt.builder.js";
 import { analysis, concepts } from "./schemas.js";
-import { invalid, type Task, type Provider } from "./ai.provider.js";
+import {
+  type ProviderStats,
+  invalid,
+  type Task,
+  type Provider,
+} from "./ai.provider.js";
 import { display, type Creative } from "../creatives/metrics.service.js";
 import { performance } from "../creatives/creative.service.js";
 import { policy, type Config } from "../../config/env.js";
@@ -36,13 +42,36 @@ export async function generate(
 ) {
   const rows = task.report.creatives;
   if (!rows.length) throw new Failure(404, "NO_CREATIVES");
-  const metadata = { mode, promptVersion: prompts[task.kind].version };
+  const started = globalThis.performance.now();
+  const metadata = {
+    mode,
+    promptVersion: prompts[task.kind].version,
+    latencyMs: 0,
+    attempts: 1,
+    model: null,
+    usage: null,
+  } as ProviderStats & {
+    mode: typeof mode;
+    promptVersion: string;
+    latencyMs: number;
+  };
+  const call = async (schema: typeof analysis | typeof concepts) => {
+    const value = await provider.generate(
+      structuredClone(task),
+      schema,
+      ({ model, usage, attempts }) => {
+        metadata.model = model;
+        metadata.usage = usage;
+        metadata.attempts = attempts;
+      },
+    );
+    metadata.latencyMs = Math.round(globalThis.performance.now() - started);
+    return value;
+  };
   const lookup = (id: string) =>
     rows.find((r) => r.creativeId === id) ?? invalid();
   if (task.kind === "concepts") {
-    const result = concepts.safeParse(
-      await provider.generate(structuredClone(task), concepts),
-    );
+    const result = concepts.safeParse(await call(concepts));
     if (!result.success) return invalid();
     const items = result.data.concepts;
     if (
@@ -62,11 +91,15 @@ export async function generate(
     }
     return { metadata, concepts: items.map((item) => ({ ...item, label })) };
   }
-  const result = analysis.safeParse(
-    await provider.generate(structuredClone(task), analysis),
-  );
+  const result = analysis.safeParse(await call(analysis));
   if (!result.success) return invalid();
   const { insights, budgetRecommendations } = result.data;
+  if (
+    [result.data.summary, ...result.data.risks].some((text) =>
+      contradicts(text, rows),
+    )
+  )
+    return invalid();
   for (const group of [insights, budgetRecommendations]) {
     if (
       group.length !== rows.length ||
@@ -81,7 +114,8 @@ export async function generate(
       if ("classification" in item) {
         if (
           row.classification !== item.classification ||
-          item.observation !== observation
+          item.observation !== observation ||
+          contradicts(item.experiment, [row])
         )
           return invalid();
       } else {

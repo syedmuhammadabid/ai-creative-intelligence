@@ -4,7 +4,13 @@ import { messages } from "./prompt.builder.js";
 import { z } from "zod";
 import { setTimeout as delay } from "node:timers/promises";
 import type { Config } from "../../config/env.js";
-import { invalid, type Provider, type Task } from "./ai.provider.js";
+import {
+  type Observer,
+  usageSchema,
+  invalid,
+  type Provider,
+  type Task,
+} from "./ai.provider.js";
 
 function retryDelay(headers: Headers) {
   const value = headers.get("retry-after");
@@ -20,7 +26,7 @@ export class OpenAI implements Provider {
     private send: typeof fetch = fetch,
     private wait: (ms: number) => Promise<void> = delay,
   ) {}
-  async generate(task: Task, schema: z.ZodType) {
+  async generate(task: Task, schema: z.ZodType, observe?: Observer) {
     const shape = z.toJSONSchema(task.kind === "analysis" ? plan : schema);
     delete shape.$schema;
     const body = JSON.stringify({
@@ -34,6 +40,7 @@ export class OpenAI implements Provider {
     });
     const maxRetries = 2;
     for (let attempt = 0; ; attempt++) {
+      observe?.({ attempts: attempt + 1, model: null, usage: null });
       const signal = AbortSignal.timeout(this.config.TIMEOUT_MS);
       let backoff = 300 * 2 ** attempt;
       let timedOut = false;
@@ -53,6 +60,16 @@ export class OpenAI implements Provider {
         );
         if (res.ok) {
           const envelope = await res.json();
+          const model = z
+            .string()
+            .regex(/^(?:gpt-|o[0-9]|chatgpt-)[a-z0-9._-]{1,90}$/i)
+            .safeParse(envelope?.model);
+          const usage = usageSchema.safeParse(envelope?.usage);
+          observe?.({
+            attempts: attempt + 1,
+            model: model.data ?? null,
+            usage: usage.data ?? null,
+          });
           if (envelope?.choices?.[0]?.finish_reason !== "stop")
             return invalid();
           const content = envelope.choices[0].message?.content;

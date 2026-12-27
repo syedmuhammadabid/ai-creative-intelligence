@@ -31,6 +31,18 @@ export class Mock implements Provider {
     if (task.kind === "analysis") {
       const decisions: Plan["decisions"] = rows.map((row) => ({
         creativeId: row.creativeId,
+        experiment: {
+          winning:
+            "Compare a new opening with the current hook in a matched audience. Monitor CPA and ROAS for signs of fatigue.",
+          scaling_opportunity:
+            "Keep the original creative as a control and test a broader audience. Watch whether ROAS holds as reach grows.",
+          underperforming:
+            "Test an earlier product reveal against the current opening with the same audience. Compare purchases per click.",
+          average:
+            "Hold targeting constant and test a clearer offer. Compare acquisition cost alongside ROAS to check the tradeoff.",
+          insufficient_data:
+            "Keep delivery conditions stable and collect more observations before drawing a conclusion. Monitor purchases and reach.",
+        }[row.classification],
         optionId: guidance(row).options[0].id,
         priority:
           row.classification === "underperforming" ||
