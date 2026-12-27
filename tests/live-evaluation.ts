@@ -1,5 +1,5 @@
-// Opt-in only. Calls the real adapter via localhost. Does not read or print response prose.
-import { existsSync } from "node:fs";
+// Opt-in only. Calls the real adapter via localhost. Does not print response prose.
+import { existsSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import request from "supertest";
 import { createApp } from "../src/app.js";
@@ -8,12 +8,16 @@ import { brief, goal } from "../src/docs.js";
 import { analysisResult, conceptResult, report } from "../src/contracts.js";
 
 if (existsSync(".env")) process.loadEnvFile();
-const parsed = config.safeParse(process.env);
-if (!parsed.success || parsed.data.AI_MODE !== "live")
-  throw Error(
-    "Set live mode, OpenAI provider, model and credential to run this paid evaluation.",
-  );
-const api = request(createApp(parsed.data));
+const capture = process.argv.includes("--capture");
+function localApp() {
+  const parsed = config.safeParse(process.env);
+  if (!parsed.success || parsed.data.AI_MODE !== "live")
+    throw Error(
+      "Set live mode, OpenAI provider, model and credential to run this paid evaluation.",
+    );
+  return createApp(parsed.data);
+}
+const api = request(capture ? "http://127.0.0.1:32871" : localApp());
 const data = report.parse(
   (await api.get("/api/creatives/performance?platform=meta").expect(200)).body
     .data,
@@ -21,7 +25,13 @@ const data = report.parse(
 const ids = new Set(data.creatives.map((r) => r.creativeId));
 const results = await Promise.allSettled([
   (async () => {
-    const r = await api.post("/api/ai/analyze").send(goal).expect(200);
+    const r = await api
+      .post("/api/ai/analyze")
+      .send(goal)
+      .expect((r) => {
+        if (r.status !== 200)
+          throw Object.assign(new Error("HTTP failure"), { status: r.status });
+      });
     const output = analysisResult.parse(r.body.data);
     assert.equal(output.metadata.mode, "live");
     assert.equal(output.metadata.promptVersion, "analysis-v3");
@@ -34,17 +44,21 @@ const results = await Promise.allSettled([
         (i) => i.creativeId === row.creativeId,
       )!;
       assert.equal(insight.classification, row.classification);
+      assert.equal(decision.priority, insight.priority);
       assert.equal(decision.currentSpend, row.spend);
       for (const item of [insight, decision])
         assert.deepEqual(item.evidence, { roas: row.roas, cpa: row.cpa });
     }
-    return output.metadata;
+    return { metadata: output.metadata, body: r.body };
   })(),
   (async () => {
     const r = await api
       .post("/api/ai/generate-concepts")
       .send(brief)
-      .expect(200);
+      .expect((r) => {
+        if (r.status !== 200)
+          throw Object.assign(new Error("HTTP failure"), { status: r.status });
+      });
     const output = conceptResult.parse(r.body.data);
     assert.equal(output.metadata.mode, "live");
     assert.equal(output.metadata.promptVersion, "concepts-v3");
@@ -53,15 +67,38 @@ const results = await Promise.allSettled([
       assert.ok(concept.supportingCreativeIds.every((id) => ids.has(id)));
       assert.ok(concept.label.includes("not yet validated"));
     }
-    return output.metadata;
+    return { metadata: output.metadata, body: r.body };
   })(),
 ]);
 for (const result of results) {
-  if (result.status === "fulfilled") console.log(result.value);
+  if (result.status === "fulfilled") console.log(result.value.metadata);
   else {
+    console.error(
+      "HTTP status",
+      result.reason.status ??
+        result.reason.response?.status ??
+        "validation failed",
+    );
     console.error(
       "Live check failed. Inspect request status and correlation ID in server logs.",
     );
     process.exitCode = 1;
+  }
+}
+
+const [analysisCheck, conceptCheck] = results;
+if (
+  capture &&
+  analysisCheck.status === "fulfilled" &&
+  conceptCheck.status === "fulfilled"
+) {
+  for (const [name, body] of Object.entries({
+    analysis: analysisCheck.value.body,
+    concepts: conceptCheck.value.body,
+  })) {
+    writeFileSync(
+      "samples/" + name + ".live.json",
+      JSON.stringify(body, null, 2) + "\n",
+    );
   }
 }

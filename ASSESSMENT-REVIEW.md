@@ -1,6 +1,6 @@
 # Independent technical assessment
 
-**Ready for a supervised mock demonstration.** The current v3 build still needs a paid integration check. The running v2 server passed both live examples.
+**Both v3 routes passed live integration checks after retries.** Use mock mode for a predictable demonstration. Live generation intermittently failed validation.
 
 I used the four-page AI Engineer Technical Assessment PDF as the rubric. The PDF leaves classification conflicts to the implementer. I evaluated the documented conservative policy separately from the PDF's explicit formulas, thresholds, fields and routes. Severity below reflects the pre-fix behavior for a local marketing decision-support tool. No route applies spend changes to an ad account. Locations refer to the revised source.
 
@@ -52,22 +52,22 @@ Started the compiled server on a temporary loopback port in mock mode with an em
 
 ## Live OpenAI verification
 
-The table records archived v2 samples. A repeat live check on the running v2 server returned HTTP 200 twice. Five Meta decisions matched the performance data. CR-010 received a hold this time, illustrating variation within policy. Both generated concepts used valid references and carried untested labels.
+Across three analysis requests and four concept requests, each route returned HTTP 200 twice. One analysis and two concept requests returned 502. These failures indicate invalid provider output. The server does not retain rejected text, so the precise cause remains unknown. The application rejected these results before exposing recommendations. A repeat request may incur additional charges.
 
-The revised v3 process lacked a key. Run `pnpm eval:live` with local credentials before claiming live compatibility. Repeat across briefs and have reviewers independently rate relevance, evidence and testability. Record disagreements and rejected responses. No conversion lift has been established.
+The two saved responses each took one provider attempt. Separate HTTP requests are excluded from those counts. Repeat across briefs and have reviewers independently rate relevance, evidence and testability. Record disagreements and rejected responses. No conversion lift has been established.
 
 I submitted the Swagger examples to the existing local server on port 32871. Both responses returned HTTP 200 and reported live mode. I saved the complete application response bodies as formatted JSON and compared the parsed files with the original responses. No request headers or credentials are included. These are fresh captures, so they can differ from earlier runs.
 
-| Endpoint and artifact                                        | Input                                                                                       | Verified result                                                                                                                                                                                                   |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [POST /api/ai/analyze](samples/analysis.live.json)           | Meta, target ROAS 3, target CPA USD 30                                                      | analysis-v2 returned five insights, five budget recommendations and four risks. Every ID, classification, spend and ROAS/CPA pair matched the Meta performance response. Priorities agreed between the two lists. |
-| [POST /api/ai/generate-concepts](samples/concepts.live.json) | Premium Performance Polo Shirt, men aged 25–45, Meta, premium and modern tone, two concepts | concepts-v2 returned two distinct titles and opening hooks. Both included copy, visual direction, image prompt, rationale, valid Meta references and an untested label.                                           |
+| Endpoint and artifact                                        | Input                                                                                       | Verified result                                                                                                                                                                                                    |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [POST /api/ai/analyze](samples/analysis.live.json)           | Meta, target ROAS 3, target CPA USD 30                                                      | analysis-v3 returned five insights, five budget recommendations and three risks. Every ID, classification, spend and ROAS/CPA pair matched the Meta performance response. Priorities agreed between the two lists. |
+| [POST /api/ai/generate-concepts](samples/concepts.live.json) | Premium Performance Polo Shirt, men aged 25–45, Meta, premium and modern tone, two concepts | concepts-v3 returned two distinct titles and opening hooks. Both included copy, visual direction, image prompt, rationale, valid Meta references and an untested label.                                            |
 
 The analysis selected gradual tests for CR-001, CR-005 and CR-010, reduced exposure for CR-002 and a hold for CR-008. The application supplied the historical evidence and expanded the approved actions. Model selection of an experiment does not establish its financial benefit.
 
 The video “The Polo, In Motion” referenced CR-001 and CR-002. The carousel “Three Ways Into the Day” referenced CR-005, CR-010 and CR-002. Treat format comparisons as hypotheses because the historical data cannot isolate the effect of format.
 
-In a separate check on the live server, a synthetic password assignment and a zero concept count each returned HTTP 422. The automated failure cases still use simulated transports. The captured metadata identifies the prompt versions and mode, but does not identify the upstream model revision, token usage or cost. These checks do not verify credential persistence across restarts.
+In a separate check on the live server, a synthetic password assignment and a zero concept count each returned HTTP 422. The automated failure cases still use simulated transports. Both samples report gpt-6-luna. Analysis used 2,533 tokens in 11,649 ms and concepts used 1,916 tokens in 8,874 ms. Cost and the underlying model snapshot are unknown. These checks do not verify credential persistence across restarts.
 
 ## Verification and readiness by rubric
 
@@ -78,6 +78,6 @@ In a separate check on the live server, a synthetic password assignment and a ze
 | Processing 20%                              | Strong on the supplied dataset and tested boundaries. Monetary limits and the custom classification policy should be explained during review.                                                                                                                          |
 | Validation, security and error handling 10% | Suitable for trusted local review. Input filters and prompt separation reduce exposure. They cannot guarantee secrecy or prevent every instruction-following failure. No public deployment assessment was conducted.                                                   |
 | Testing 10%                                 | 71 Vitest tests across seven files and three Playwright flows passed. V8 measured 100% statements, branches, functions and lines for 27 backend files. This excludes browser code and external services.                                                               |
-| Documentation and demo 5%                   | README, Swagger, HTTP collection and sample responses support a live walkthrough. Repository access and submission recording were outside this review.                                                                                                                 |
+| Documentation and demo 5%                   | README, Swagger, HTTP collection and sample responses support a live walkthrough. A captioned mock walkthrough is included.                                                                                                                                            |
 
 Reproduce with the README setup, then run `npm run typecheck`, `npm run lint`, `npm run format`, `npm run build`, `npm run test` and `npm run test:ui`. The build and browser scripts also invoke pnpm. The automated suite is offline with respect to OpenAI. The separate live checks did not assess production traffic, load, dependency vulnerabilities or deployment.

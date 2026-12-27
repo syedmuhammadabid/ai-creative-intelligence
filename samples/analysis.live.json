@@ -1,18 +1,19 @@
 {
   "success": true,
   "data": {
-    "summary": "The objective is to improve return on ad spend while reducing acquisition costs. Historical results favor monitored, gradual scaling for creatives meeting both targets, while weak performance warrants reduced exposure and insufficient data warrants waiting. These are directional decisions based on historical performance, not guarantees.",
+    "summary": "The objective is to improve return efficiency while lowering acquisition costs. Historical results are mixed: several creatives meet both goals, one underperforms, and one has too little activity for a sound judgment. Return and acquisition-cost goals can conflict when one improves while the other worsens, so monitor both together.",
     "insights": [
       {
         "creativeId": "CR-001",
-        "priority": "high",
+        "priority": "medium",
         "evidence": {
           "roas": 5.6,
           "cpa": 15
         },
         "classification": "winning",
         "observation": "Both targets met above the scaling ceiling",
-        "recommendation": "Test a gradual increase while watching acquisition costs for deterioration."
+        "experiment": "For this video, compare a gradual exposure increase with an unchanged-audience control while keeping the edit consistent. Watch ROAS and CPA together for signs of deterioration.",
+        "recommendation": "Protect the baseline and test a small increase against an unchanged audience."
       },
       {
         "creativeId": "CR-002",
@@ -23,6 +24,7 @@
         },
         "classification": "underperforming",
         "observation": "ROAS below target. CPA above target",
+        "experiment": "Compare a product-led image treatment with the current image in matched audience conditions. Watch ROAS and CPA together to see whether the new visual improves both return and acquisition efficiency.",
         "recommendation": "Reduce exposure and retest with a product-led opening."
       },
       {
@@ -34,6 +36,7 @@
         },
         "classification": "scaling_opportunity",
         "observation": "Both targets met at or below the scaling ceiling",
+        "experiment": "For this carousel, compare gradual audience expansion with an unchanged-audience control while keeping the card sequence consistent. Watch ROAS and CPA together as the test develops.",
         "recommendation": "Test a gradual increase while watching acquisition costs for deterioration."
       },
       {
@@ -45,6 +48,7 @@
         },
         "classification": "insufficient_data",
         "observation": "Below minimum impressions. Below minimum evaluation spend",
+        "experiment": "For this video, first monitor impressions and purchase activity until the evidence is adequate for evaluation; then compare the current edit with a controlled alternative and watch ROAS and CPA.",
         "recommendation": "Collect more impressions and spend history before judging efficiency."
       },
       {
@@ -56,13 +60,14 @@
         },
         "classification": "winning",
         "observation": "Both targets met above the scaling ceiling",
-        "recommendation": "Test a gradual increase while watching acquisition costs for deterioration."
+        "experiment": "For this carousel, compare gradual exposure growth with an unchanged-audience control while preserving the current card order. Watch ROAS and CPA together to detect any loss of efficiency.",
+        "recommendation": "Protect the baseline and test a small increase against an unchanged audience."
       }
     ],
     "budgetRecommendations": [
       {
         "creativeId": "CR-001",
-        "priority": "high",
+        "priority": "medium",
         "evidence": {
           "roas": 5.6,
           "cpa": 15
@@ -94,7 +99,7 @@
         "currentSpend": 200,
         "action": "gradual_test",
         "rationale": "Both targets met at or below the scaling ceiling",
-        "confidence": "medium"
+        "confidence": "high"
       },
       {
         "creativeId": "CR-008",
@@ -122,14 +127,21 @@
       }
     ],
     "risks": [
-      "Fact: Historical performance does not establish profitability, and revenue alone is not a profit measure.",
-      "Fact: Results may change with audience, delivery, or market conditions; no funding availability is assumed.",
-      "Test hypothesis: Gradual scaling may preserve strong performance, but acquisition costs could worsen as exposure changes.",
-      "Test hypothesis: A controlled creative retest may help address weak results; its outcome is unknown."
+      "Revenue does not establish profit, and the supplied history does not show all costs or business outcomes.",
+      "Past performance may not persist as audiences, delivery conditions, or attribution change.",
+      "The least mature creative should not be judged on efficiency until more response activity is observed."
     ],
     "metadata": {
       "mode": "live",
-      "promptVersion": "analysis-v2"
+      "promptVersion": "analysis-v3",
+      "latencyMs": 11649,
+      "attempts": 1,
+      "model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 1341,
+        "completion_tokens": 1192,
+        "total_tokens": 2533
+      }
     },
     "thresholds": {
       "targetRoas": 3,

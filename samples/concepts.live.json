@@ -3,42 +3,50 @@
   "data": {
     "metadata": {
       "mode": "live",
-      "promptVersion": "concepts-v2"
+      "promptVersion": "concepts-v3",
+      "latencyMs": 8874,
+      "attempts": 1,
+      "model": "gpt-6-luna",
+      "usage": {
+        "prompt_tokens": 879,
+        "completion_tokens": 1037,
+        "total_tokens": 1916
+      }
     },
     "concepts": [
       {
-        "title": "The Polo, In Motion",
+        "title": "One Polo, Three Plans",
         "format": "video",
-        "marketingAngle": "Show the Premium Performance Polo Shirt as part of a polished, everyday routine, using movement and a clear product reveal to make the garment easy to notice.",
-        "openingHook": "One polo. Ready for the next thing.",
-        "headline": "Meet your new everyday polo",
-        "primaryCopy": "For workdays, weekends, and whatever’s next. Discover the Premium Performance Polo Shirt, designed for men who like a modern look that feels at home in more than one setting.",
+        "marketingAngle": "Show the Premium Performance Polo as a versatile part of a modern man’s day, using distinct styling moments rather than unsupported product-feature claims.",
+        "openingHook": "Same polo. Different plans.",
+        "headline": "A polo for the plans on your calendar",
+        "primaryCopy": "Style the Premium Performance Polo for a morning out, a workday, or dinner after. Find your look and shop online.",
         "callToAction": "Shop Now",
-        "visualDirection": "Create a short, vertical Meta Reel with a brisk but composed rhythm. Open on a man in his late 20s to early 40s getting ready, then follow him through a few simple transitions: buttoning the polo, stepping outdoors, and arriving at a casual meet-up. Keep the shirt clearly visible in every scene; finish with a clean product-forward frame and concise on-screen product name. Premium, modern styling; avoid implying specific fabric features or performance benefits.",
-        "imageGenerationPrompt": "Premium editorial campaign key frame for a vertical social video: a stylish man in his 30s wearing a clean, modern polo shirt, shown from waist up as he adjusts the collar before leaving home. Natural, relaxed expression; polo is the visual focus and fully visible. Frame at eye level with a medium shot, subject slightly off-center, uncluttered contemporary apartment entry in the background, understated neutral decor. Soft morning window light with gentle directional shadows and realistic skin and garment texture. Sophisticated modern color palette, natural posture, no logos, no text, no badges, no exaggerated fabric effects.",
+        "visualDirection": "Create a polished, vertical Meta Reel with quick, clean cuts between three everyday settings. Keep the polo clearly visible in every look; use simple outfits and restrained colors so the garment stays central. Add concise on-screen labels for each setting and finish with a product-forward frame.",
+        "imageGenerationPrompt": "Vertical 9:16 premium fashion campaign video still, adult male model in the 25–45 age range wearing a simple, solid-color Premium Performance Polo Shirt with no visible logos, framed from mid-thigh up and facing camera with a relaxed, confident expression. Contemporary city café patio with understated modern architecture and a glimpse of a sidewalk, clean uncluttered background. Soft late-afternoon natural side light, gentle shadow detail, realistic skin and fabric texture, refined editorial styling, neutral palette, garment in clear focus. No text, graphics, added product features, or brand marks.",
         "supportingCreativeIds": [
           "CR-001",
           "CR-002"
         ],
-        "rationale": "Test whether a human-centered video and a visible product-in-use story can carry the appeal: the historical video was a strong performer, while the weaker image suggests avoiding a static, less engaging presentation. This is an untested concept; the copy stays with the supplied product description and makes no specific feature claims.",
+        "rationale": "Test whether a short, scene-led video that makes styling versatility the opening idea can prompt more purchase interest than a product-focused static image. This hypothesis draws on the supplied winning video pattern and contrasts it with the weaker image example; the new concept remains untested.",
         "label": "AI-generated suggestion — performance not yet validated."
       },
       {
-        "title": "Three Ways Into the Day",
+        "title": "The Details in the Look",
         "format": "carousel",
-        "marketingAngle": "Use a swipe-through sequence to place one modern polo in three relatable moments, helping shoppers picture where it fits in their own routine.",
-        "openingHook": "Where would you wear it first?",
-        "headline": "A modern polo for your everyday rotation",
-        "primaryCopy": "From the first plan of the day to the last, keep your look simple and considered. Explore the Premium Performance Polo Shirt and find your everyday fit.",
+        "marketingAngle": "Invite shoppers to explore the polo as part of a considered outfit through a sequence of clean, editorial frames.",
+        "openingHook": "Take a closer look at the polo in your rotation.",
+        "headline": "Meet your next go-to look",
+        "primaryCopy": "Swipe through a few ways to style the Premium Performance Polo Shirt, from an easy daytime outfit to a more polished evening look. Choose your favorite and shop online.",
         "callToAction": "Shop Now",
-        "visualDirection": "Build a Meta carousel with three distinct lifestyle cards and a final product-forward card. Keep the same shirt and styling consistent across scenes: a weekday coffee stop, a relaxed outdoor walk, and a casual evening gathering. Use short, legible card labels such as “Morning,” “Out and about,” and “After hours.” The shirt should remain easy to see, with restrained styling and a premium modern feel. Do not suggest unprovided technical properties.",
-        "imageGenerationPrompt": "Premium modern ecommerce lifestyle photograph for a Meta carousel card: a man aged roughly 25–45 wearing a refined polo shirt during a relaxed coffee stop. Medium portrait framing from mid-thigh up, natural candid posture as he holds a takeaway cup, face and shirt both clearly visible. Contemporary cafe sidewalk setting with subtle urban details softly out of focus; warm late-morning daylight, soft highlights and gentle shadows. Clean neutral styling, polished but approachable mood, realistic garment detail, no visible brand logos, no text, no graphic overlays, no exaggerated product effects.",
+        "visualDirection": "Build a native Meta carousel with a clear progression: full outfit, closer garment view, alternate styling, and a final product-forward frame. Keep each card visually consistent, use minimal text overlays, and avoid implying unverified construction or performance benefits.",
+        "imageGenerationPrompt": "Premium modern menswear editorial photograph, adult male model in the 25–45 age range wearing a solid-color Premium Performance Polo Shirt with no visible logos, three-quarter framing from waist up, gently adjusting the hem or cuff in a natural, unposed gesture. Minimal contemporary apartment entry with warm wood and softly textured neutral walls, refined but approachable setting. Large soft window light from one side with subtle fill, calm shadows, realistic skin and fabric texture, crisp garment focus, restrained palette, polished ecommerce art direction. No text, graphics, brand marks, or invented garment details.",
         "supportingCreativeIds": [
           "CR-005",
           "CR-010",
           "CR-002"
         ],
-        "rationale": "Test whether a swipeable set of varied, coherent use moments makes the product more imaginable. Historical carousel concepts included both a strong scaling opportunity and a winner, while the weaker image argues for giving shoppers more context than a single static frame. This concept is untested, and the scenes communicate versatility of setting without asserting unprovided product features.",
+        "rationale": "Test whether a swipeable editorial sequence that starts with the complete outfit and then invites closer viewing encourages purchase consideration versus a single static product image. The hypothesis is informed by supplied carousel examples classified as a scaling opportunity and a winner, with the weaker image example as a contrasting format; this concept is untested.",
         "label": "AI-generated suggestion — performance not yet validated."
       }
     ]

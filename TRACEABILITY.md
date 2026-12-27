@@ -31,4 +31,4 @@ The workspace initially held only a reference prompt. Node 24 and pnpm were avai
 
 ## Current v3 evidence
 
-[Claim and provider tests](tests/evaluation.test.ts) cover contradictory summaries, mock outputs and telemetry isolation. [Live checks](tests/live-evaluation.ts) require credentials. The stored live samples document v2. [Dashboard tests](browser/dashboard.e2e.ts) exercise the typed client, including malformed responses. See the [mock walkthrough](demo/adscope.mp4).
+[Claim and provider tests](tests/evaluation.test.ts) cover contradictory summaries, mock outputs and telemetry isolation. [Live checks](tests/live-evaluation.ts) require credentials. The stored live samples document v3. [Dashboard tests](browser/dashboard.e2e.ts) exercise the typed client, including malformed responses. See the [mock walkthrough](demo/adscope.mp4).
