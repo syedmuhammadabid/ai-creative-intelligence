@@ -1,0 +1,50 @@
+{
+  "name": "creative-intelligence",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "pnpm ui && tsx src/server.ts",
+    "start": "node dist/server.js",
+    "build": "pnpm ui && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests ui browser",
+    "format": "prettier --check .",
+    "test": "vitest run --coverage",
+    "samples": "tsx tests/samples.ts",
+    "ui": "esbuild ui/main.ts ui/theme.css --external:/creatives.png --bundle --minify --loader:.woff2=file --outdir=public/assets",
+    "test:ui": "playwright test browser/dashboard.e2e.ts --config=browser/playwright.config.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.0",
+    "cors": "2.8.6",
+    "decimal.js": "10.6.0",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "helmet": "9.0.0",
+    "lucide": "1.96.0",
+    "pino": "10.4.0",
+    "swagger-ui-express": "5.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.12",
+    "@types/supertest": "7.2.1",
+    "@types/swagger-ui-express": "4.1.8",
+    "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "supertest": "7.3.2",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@11.17.0"
+}

@@ -1,0 +1,14 @@
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "validation error",
+    "details": [
+      {
+        "field": "platform",
+        "issue": "invalid_value"
+      }
+    ]
+  },
+  "requestId": "c48a8b8c-c5a3-4a07-8c68-3b6c3de10cbc"
+}

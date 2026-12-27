@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Adscope · Creative intelligence</title>
+    <link rel="stylesheet" href="/assets/theme.css" />
+    <link rel="icon" href="/mark.svg" />
+    <script defer src="/assets/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand row" href="#overview"
+          ><img width="36" src="/mark.svg" alt="" />Adscope</a
+        >
+        <nav class="row">
+          <a href="#overview"><i data-lucide="layout-dashboard"></i>Overview</a
+          ><a href="#insights"><i data-lucide="sparkles"></i>AI Insights</a
+          ><a href="#studio"><i data-lucide="layers"></i>Concept Studio</a>
+        </nav>
+        <div class="row right">
+          <span id="mode">Connecting…</span
+          ><a
+            href="/docs/"
+            title="API documentation"
+            aria-label="API documentation"
+            target="_blank"
+            rel="noopener"
+            ><i data-lucide="book-open"></i></a
+          ><span class="avatar">AZ</span>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="overview">
+        <div class="row heading">
+          <div>
+            <h1>Performance overview</h1>
+            <p>Track creative performance across your ad platforms.</p>
+          </div>
+          <div class="row tools">
+            <label class="select"
+              ><i data-lucide="globe"></i
+              ><select id="platform" aria-label="Platform">
+                <option value="">All platforms</option>
+                <option value="meta">Meta</option>
+                <option value="google">Google</option>
+                <option value="tiktok">TikTok</option>
+              </select></label
+            ><button id="export">
+              <i data-lucide="download"></i>Export CSV</button
+            ><a class="primary" href="#insights"
+              ><i data-lucide="sparkles"></i>AI insights</a
+            >
+          </div>
+        </div>
+        <div id="report" aria-live="polite">Loading performance…</div>
+      </div>
+      <div hidden id="insights"></div>
+      <div hidden id="studio"></div>
+      <footer>Adscope · USD · Illustrative creative previews</footer>
+    </main>
+    <dialog aria-labelledby="detail-title"></dialog>
+  </body>
+</html>

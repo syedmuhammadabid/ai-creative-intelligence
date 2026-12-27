@@ -1,0 +1,14 @@
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "validation error",
+    "details": [
+      {
+        "field": "conceptCount",
+        "issue": "too_small"
+      }
+    ]
+  },
+  "requestId": "4e9bb401-7c08-4020-995b-2b9345fe3376"
+}

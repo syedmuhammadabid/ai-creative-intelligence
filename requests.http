@@ -1,0 +1,51 @@
+### health
+GET http://127.0.0.1:32871/health
+
+### performance
+GET http://127.0.0.1:32871/api/creatives/performance
+
+### meta
+GET http://127.0.0.1:32871/api/creatives/performance?platform=meta
+
+### sorted
+GET http://127.0.0.1:32871/api/creatives/performance?sortBy=roas&order=desc
+
+### analysis
+POST http://127.0.0.1:32871/api/ai/analyze
+Content-Type: application/json
+
+{
+  "platform": "meta",
+  "objective": "Improve ROAS and reduce acquisition costs",
+  "targetRoas": 3,
+  "targetCpa": 30
+}
+
+### concepts
+POST http://127.0.0.1:32871/api/ai/generate-concepts
+Content-Type: application/json
+
+{
+  "product": "Premium Performance Polo Shirt",
+  "targetAudience": "Men aged 25-45",
+  "platform": "meta",
+  "objective": "Increase online purchases",
+  "brandTone": "Premium and modern",
+  "conceptCount": 2
+}
+
+### error
+GET http://127.0.0.1:32871/api/creatives/performance?platform=unknown
+
+### invalid-count
+POST http://127.0.0.1:32871/api/ai/generate-concepts
+Content-Type: application/json
+
+{
+  "product": "Premium Performance Polo Shirt",
+  "targetAudience": "Men aged 25-45",
+  "platform": "meta",
+  "objective": "Increase online purchases",
+  "brandTone": "Premium and modern",
+  "conceptCount": 0
+}

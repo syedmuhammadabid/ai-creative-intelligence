@@ -1,0 +1,122 @@
+[
+  {
+    "creativeId": "CR-001",
+    "platform": "meta",
+    "creativeName": "Performance Polo",
+    "creativeType": "video",
+    "impressions": 125000,
+    "clicks": 4250,
+    "spend": 1500,
+    "purchases": 100,
+    "revenue": 8400,
+    "currency": "USD"
+  },
+  {
+    "creativeId": "CR-002",
+    "platform": "meta",
+    "creativeName": "Lifestyle Collection",
+    "creativeType": "image",
+    "impressions": 95000,
+    "clicks": 1800,
+    "spend": 1200,
+    "purchases": 25,
+    "revenue": 2100,
+    "currency": "USD"
+  },
+  {
+    "creativeId": "CR-003",
+    "platform": "tiktok",
+    "creativeName": "Product Showcase",
+    "creativeType": "video",
+    "impressions": 180000,
+    "clicks": 6200,
+    "spend": 1800,
+    "purchases": 110,
+    "revenue": 9350,
+    "currency": "USD"
+  },
+  {
+    "creativeId": "CR-004",
+    "platform": "google",
+    "creativeName": "Summer Collection",
+    "creativeType": "image",
+    "impressions": 75000,
+    "clicks": 2100,
+    "spend": 950,
+    "purchases": 40,
+    "revenue": 3200,
+    "currency": "USD"
+  },
+  {
+    "creativeId": "CR-005",
+    "platform": "meta",
+    "creativeName": "Premium Essentials",
+    "creativeType": "carousel",
+    "impressions": 45000,
+    "clicks": 1900,
+    "spend": 200,
+    "purchases": 15,
+    "revenue": 1275,
+    "currency": "USD"
+  },
+  {
+    "creativeId": "CR-006",
+    "platform": "tiktok",
+    "creativeName": "Brand Awareness",
+    "creativeType": "video",
+    "impressions": 210000,
+    "clicks": 2400,
+    "spend": 1600,
+    "purchases": 18,
+    "revenue": 1440,
+    "currency": "USD"
+  },
+  {
+    "creativeId": "CR-007",
+    "platform": "google",
+    "creativeName": "Best Sellers",
+    "creativeType": "image",
+    "impressions": 85000,
+    "clicks": 3200,
+    "spend": 1100,
+    "purchases": 65,
+    "revenue": 5525,
+    "currency": "USD"
+  },
+  {
+    "creativeId": "CR-008",
+    "platform": "meta",
+    "creativeName": "New Product Test",
+    "creativeType": "video",
+    "impressions": 800,
+    "clicks": 20,
+    "spend": 15,
+    "purchases": 0,
+    "revenue": 0,
+    "currency": "USD"
+  },
+  {
+    "creativeId": "CR-009",
+    "platform": "tiktok",
+    "creativeName": "Customer Review",
+    "creativeType": "video",
+    "impressions": 65000,
+    "clicks": 2900,
+    "spend": 650,
+    "purchases": 42,
+    "revenue": 3570,
+    "currency": "USD"
+  },
+  {
+    "creativeId": "CR-010",
+    "platform": "meta",
+    "creativeName": "Seasonal Promotion",
+    "creativeType": "carousel",
+    "impressions": 110000,
+    "clicks": 3100,
+    "spend": 1400,
+    "purchases": 55,
+    "revenue": 4675,
+    "currency": "USD"
+  }
+]

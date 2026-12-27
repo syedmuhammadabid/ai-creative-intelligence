@@ -1,0 +1,16 @@
+Codex Master Prompt.md
+.local/
+submission/
+pnpm-lock.yaml
+dist
+coverage
+.store
+
+node-compile-cache/
+tsx-*/
+.verify/
+samples/
+
+public/assets/
+test-results/
+playwright-transform-cache/

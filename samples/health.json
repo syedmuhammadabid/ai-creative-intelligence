@@ -1,0 +1,10 @@
+{
+  "status": "healthy",
+  "timestamp": "2026-12-27T19:03:35.357Z",
+  "services": {
+    "application": "healthy",
+    "dataset": "healthy",
+    "ai": "mock",
+    "availability": "local"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "success": true,
+  "data": {
+    "metadata": {
+      "mode": "mock",
+      "promptVersion": "concepts-v2"
+    },
+    "concepts": [
+      {
+        "title": "Morning ritual",
+        "format": "video",
+        "marketingAngle": "Morning ritual for Men aged 25-45",
+        "openingHook": "What earns a place in your daily routine?",
+        "headline": "Morning ritual | Premium Performance Polo Shirt",
+        "primaryCopy": "What earns a place in your daily routine? Discover Premium Performance Polo Shirt in a sunlit breakfast table. Explore the details and choose your favorite.",
+        "callToAction": "Shop now",
+        "visualDirection": "Premium and modern styling for meta. Open on a sunlit breakfast table and finish on the product.",
+        "imageGenerationPrompt": "Commercial photograph of Premium Performance Polo Shirt in a sunlit breakfast table, soft side lighting, crisp foreground texture, negative space above, Premium and modern palette.",
+        "supportingCreativeIds": [
+          "CR-001",
+          "CR-002"
+        ],
+        "rationale": "Test Morning ritual against the historical video baseline (winning). Contrast a clear product reveal with the weaker example. Goal is to Increase online purchases",
+        "label": "AI-generated suggestion — performance not yet validated."
+      },
+      {
+        "title": "Detail study",
+        "format": "carousel",
+        "marketingAngle": "Detail study for Men aged 25-45",
+        "openingHook": "Look closer at the finishing touches.",
+        "headline": "Detail study | Premium Performance Polo Shirt",
+        "primaryCopy": "Look closer at the finishing touches. Discover Premium Performance Polo Shirt in a studio macro shot. Explore the details and choose your favorite.",
+        "callToAction": "Shop now",
+        "visualDirection": "Premium and modern styling for meta. Open on a studio macro shot and finish on the product.",
+        "imageGenerationPrompt": "Commercial photograph of Premium Performance Polo Shirt in a studio macro shot, soft side lighting, crisp foreground texture, negative space above, Premium and modern palette.",
+        "supportingCreativeIds": [
+          "CR-001",
+          "CR-002"
+        ],
+        "rationale": "Test Detail study against the historical video baseline (winning). Contrast a clear product reveal with the weaker example. Goal is to Increase online purchases",
+        "label": "AI-generated suggestion — performance not yet validated."
+      }
+    ]
+  }
+}

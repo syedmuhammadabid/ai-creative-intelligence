@@ -1,0 +1,375 @@
+{
+  "success": true,
+  "data": {
+    "summary": {
+      "impressions": 990800,
+      "clicks": 27870,
+      "spend": 10415,
+      "purchases": 470,
+      "revenue": 39535,
+      "currency": "USD",
+      "ctr": 2.81,
+      "cpc": 0.37,
+      "cpm": 10.51,
+      "cpa": 22.16,
+      "roas": 3.8,
+      "conversionRate": 1.69
+    },
+    "platformSummary": {
+      "meta": {
+        "impressions": 375800,
+        "clicks": 11070,
+        "spend": 4315,
+        "purchases": 195,
+        "revenue": 16450,
+        "currency": "USD",
+        "ctr": 2.95,
+        "cpc": 0.39,
+        "cpm": 11.48,
+        "cpa": 22.13,
+        "roas": 3.81,
+        "conversionRate": 1.76
+      },
+      "tiktok": {
+        "impressions": 455000,
+        "clicks": 11500,
+        "spend": 4050,
+        "purchases": 170,
+        "revenue": 14360,
+        "currency": "USD",
+        "ctr": 2.53,
+        "cpc": 0.35,
+        "cpm": 8.9,
+        "cpa": 23.82,
+        "roas": 3.55,
+        "conversionRate": 1.48
+      },
+      "google": {
+        "impressions": 160000,
+        "clicks": 5300,
+        "spend": 2050,
+        "purchases": 105,
+        "revenue": 8725,
+        "currency": "USD",
+        "ctr": 3.31,
+        "cpc": 0.39,
+        "cpm": 12.81,
+        "cpa": 19.52,
+        "roas": 4.26,
+        "conversionRate": 1.98
+      }
+    },
+    "creatives": [
+      {
+        "impressions": 125000,
+        "clicks": 4250,
+        "spend": 1500,
+        "purchases": 100,
+        "revenue": 8400,
+        "creativeId": "CR-001",
+        "creativeName": "Performance Polo",
+        "platform": "meta",
+        "creativeType": "video",
+        "currency": "USD",
+        "ctr": 3.4,
+        "cpc": 0.35,
+        "cpm": 12,
+        "cpa": 15,
+        "roas": 5.6,
+        "conversionRate": 2.35,
+        "classification": "winning",
+        "reasons": [
+          "Both targets met above the scaling ceiling"
+        ],
+        "sufficientData": true,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      },
+      {
+        "impressions": 95000,
+        "clicks": 1800,
+        "spend": 1200,
+        "purchases": 25,
+        "revenue": 2100,
+        "creativeId": "CR-002",
+        "creativeName": "Lifestyle Collection",
+        "platform": "meta",
+        "creativeType": "image",
+        "currency": "USD",
+        "ctr": 1.89,
+        "cpc": 0.67,
+        "cpm": 12.63,
+        "cpa": 48,
+        "roas": 1.75,
+        "conversionRate": 1.39,
+        "classification": "underperforming",
+        "reasons": [
+          "ROAS below target",
+          "CPA above target"
+        ],
+        "sufficientData": true,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      },
+      {
+        "impressions": 180000,
+        "clicks": 6200,
+        "spend": 1800,
+        "purchases": 110,
+        "revenue": 9350,
+        "creativeId": "CR-003",
+        "creativeName": "Product Showcase",
+        "platform": "tiktok",
+        "creativeType": "video",
+        "currency": "USD",
+        "ctr": 3.44,
+        "cpc": 0.29,
+        "cpm": 10,
+        "cpa": 16.36,
+        "roas": 5.19,
+        "conversionRate": 1.77,
+        "classification": "winning",
+        "reasons": [
+          "Both targets met above the scaling ceiling"
+        ],
+        "sufficientData": true,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      },
+      {
+        "impressions": 75000,
+        "clicks": 2100,
+        "spend": 950,
+        "purchases": 40,
+        "revenue": 3200,
+        "creativeId": "CR-004",
+        "creativeName": "Summer Collection",
+        "platform": "google",
+        "creativeType": "image",
+        "currency": "USD",
+        "ctr": 2.8,
+        "cpc": 0.45,
+        "cpm": 12.67,
+        "cpa": 23.75,
+        "roas": 3.37,
+        "conversionRate": 1.9,
+        "classification": "winning",
+        "reasons": [
+          "Both targets met above the scaling ceiling"
+        ],
+        "sufficientData": true,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      },
+      {
+        "impressions": 45000,
+        "clicks": 1900,
+        "spend": 200,
+        "purchases": 15,
+        "revenue": 1275,
+        "creativeId": "CR-005",
+        "creativeName": "Premium Essentials",
+        "platform": "meta",
+        "creativeType": "carousel",
+        "currency": "USD",
+        "ctr": 4.22,
+        "cpc": 0.11,
+        "cpm": 4.44,
+        "cpa": 13.33,
+        "roas": 6.38,
+        "conversionRate": 0.79,
+        "classification": "scaling_opportunity",
+        "reasons": [
+          "Both targets met at or below the scaling ceiling"
+        ],
+        "sufficientData": true,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      },
+      {
+        "impressions": 210000,
+        "clicks": 2400,
+        "spend": 1600,
+        "purchases": 18,
+        "revenue": 1440,
+        "creativeId": "CR-006",
+        "creativeName": "Brand Awareness",
+        "platform": "tiktok",
+        "creativeType": "video",
+        "currency": "USD",
+        "ctr": 1.14,
+        "cpc": 0.67,
+        "cpm": 7.62,
+        "cpa": 88.89,
+        "roas": 0.9,
+        "conversionRate": 0.75,
+        "classification": "underperforming",
+        "reasons": [
+          "ROAS below target",
+          "CPA above target"
+        ],
+        "sufficientData": true,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      },
+      {
+        "impressions": 85000,
+        "clicks": 3200,
+        "spend": 1100,
+        "purchases": 65,
+        "revenue": 5525,
+        "creativeId": "CR-007",
+        "creativeName": "Best Sellers",
+        "platform": "google",
+        "creativeType": "image",
+        "currency": "USD",
+        "ctr": 3.76,
+        "cpc": 0.34,
+        "cpm": 12.94,
+        "cpa": 16.92,
+        "roas": 5.02,
+        "conversionRate": 2.03,
+        "classification": "winning",
+        "reasons": [
+          "Both targets met above the scaling ceiling"
+        ],
+        "sufficientData": true,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      },
+      {
+        "impressions": 800,
+        "clicks": 20,
+        "spend": 15,
+        "purchases": 0,
+        "revenue": 0,
+        "creativeId": "CR-008",
+        "creativeName": "New Product Test",
+        "platform": "meta",
+        "creativeType": "video",
+        "currency": "USD",
+        "ctr": 2.5,
+        "cpc": 0.75,
+        "cpm": 18.75,
+        "cpa": null,
+        "roas": 0,
+        "conversionRate": 0,
+        "classification": "insufficient_data",
+        "reasons": [
+          "Below minimum impressions",
+          "Below minimum evaluation spend"
+        ],
+        "sufficientData": false,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      },
+      {
+        "impressions": 65000,
+        "clicks": 2900,
+        "spend": 650,
+        "purchases": 42,
+        "revenue": 3570,
+        "creativeId": "CR-009",
+        "creativeName": "Customer Review",
+        "platform": "tiktok",
+        "creativeType": "video",
+        "currency": "USD",
+        "ctr": 4.46,
+        "cpc": 0.22,
+        "cpm": 10,
+        "cpa": 15.48,
+        "roas": 5.49,
+        "conversionRate": 1.45,
+        "classification": "winning",
+        "reasons": [
+          "Both targets met above the scaling ceiling"
+        ],
+        "sufficientData": true,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      },
+      {
+        "impressions": 110000,
+        "clicks": 3100,
+        "spend": 1400,
+        "purchases": 55,
+        "revenue": 4675,
+        "creativeId": "CR-010",
+        "creativeName": "Seasonal Promotion",
+        "platform": "meta",
+        "creativeType": "carousel",
+        "currency": "USD",
+        "ctr": 2.82,
+        "cpc": 0.45,
+        "cpm": 12.73,
+        "cpa": 25.45,
+        "roas": 3.34,
+        "conversionRate": 1.77,
+        "classification": "winning",
+        "reasons": [
+          "Both targets met above the scaling ceiling"
+        ],
+        "sufficientData": true,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      }
+    ],
+    "metadata": {
+      "totalCreatives": 10,
+      "filteredCreatives": 10,
+      "platform": null,
+      "sortBy": null,
+      "order": null
+    }
+  }
+}

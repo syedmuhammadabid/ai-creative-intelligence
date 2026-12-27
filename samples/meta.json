@@ -1,0 +1,196 @@
+{
+  "success": true,
+  "data": {
+    "summary": {
+      "impressions": 375800,
+      "clicks": 11070,
+      "spend": 4315,
+      "purchases": 195,
+      "revenue": 16450,
+      "currency": "USD",
+      "ctr": 2.95,
+      "cpc": 0.39,
+      "cpm": 11.48,
+      "cpa": 22.13,
+      "roas": 3.81,
+      "conversionRate": 1.76
+    },
+    "platformSummary": {
+      "meta": {
+        "impressions": 375800,
+        "clicks": 11070,
+        "spend": 4315,
+        "purchases": 195,
+        "revenue": 16450,
+        "currency": "USD",
+        "ctr": 2.95,
+        "cpc": 0.39,
+        "cpm": 11.48,
+        "cpa": 22.13,
+        "roas": 3.81,
+        "conversionRate": 1.76
+      }
+    },
+    "creatives": [
+      {
+        "impressions": 125000,
+        "clicks": 4250,
+        "spend": 1500,
+        "purchases": 100,
+        "revenue": 8400,
+        "creativeId": "CR-001",
+        "creativeName": "Performance Polo",
+        "platform": "meta",
+        "creativeType": "video",
+        "currency": "USD",
+        "ctr": 3.4,
+        "cpc": 0.35,
+        "cpm": 12,
+        "cpa": 15,
+        "roas": 5.6,
+        "conversionRate": 2.35,
+        "classification": "winning",
+        "reasons": [
+          "Both targets met above the scaling ceiling"
+        ],
+        "sufficientData": true,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      },
+      {
+        "impressions": 95000,
+        "clicks": 1800,
+        "spend": 1200,
+        "purchases": 25,
+        "revenue": 2100,
+        "creativeId": "CR-002",
+        "creativeName": "Lifestyle Collection",
+        "platform": "meta",
+        "creativeType": "image",
+        "currency": "USD",
+        "ctr": 1.89,
+        "cpc": 0.67,
+        "cpm": 12.63,
+        "cpa": 48,
+        "roas": 1.75,
+        "conversionRate": 1.39,
+        "classification": "underperforming",
+        "reasons": [
+          "ROAS below target",
+          "CPA above target"
+        ],
+        "sufficientData": true,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      },
+      {
+        "impressions": 45000,
+        "clicks": 1900,
+        "spend": 200,
+        "purchases": 15,
+        "revenue": 1275,
+        "creativeId": "CR-005",
+        "creativeName": "Premium Essentials",
+        "platform": "meta",
+        "creativeType": "carousel",
+        "currency": "USD",
+        "ctr": 4.22,
+        "cpc": 0.11,
+        "cpm": 4.44,
+        "cpa": 13.33,
+        "roas": 6.38,
+        "conversionRate": 0.79,
+        "classification": "scaling_opportunity",
+        "reasons": [
+          "Both targets met at or below the scaling ceiling"
+        ],
+        "sufficientData": true,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      },
+      {
+        "impressions": 800,
+        "clicks": 20,
+        "spend": 15,
+        "purchases": 0,
+        "revenue": 0,
+        "creativeId": "CR-008",
+        "creativeName": "New Product Test",
+        "platform": "meta",
+        "creativeType": "video",
+        "currency": "USD",
+        "ctr": 2.5,
+        "cpc": 0.75,
+        "cpm": 18.75,
+        "cpa": null,
+        "roas": 0,
+        "conversionRate": 0,
+        "classification": "insufficient_data",
+        "reasons": [
+          "Below minimum impressions",
+          "Below minimum evaluation spend"
+        ],
+        "sufficientData": false,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      },
+      {
+        "impressions": 110000,
+        "clicks": 3100,
+        "spend": 1400,
+        "purchases": 55,
+        "revenue": 4675,
+        "creativeId": "CR-010",
+        "creativeName": "Seasonal Promotion",
+        "platform": "meta",
+        "creativeType": "carousel",
+        "currency": "USD",
+        "ctr": 2.82,
+        "cpc": 0.45,
+        "cpm": 12.73,
+        "cpa": 25.45,
+        "roas": 3.34,
+        "conversionRate": 1.77,
+        "classification": "winning",
+        "reasons": [
+          "Both targets met above the scaling ceiling"
+        ],
+        "sufficientData": true,
+        "thresholds": {
+          "targetRoas": 3,
+          "targetCpa": 30,
+          "minImpressions": 1000,
+          "minEvaluationSpend": 100,
+          "scalingSpendCeiling": 250
+        }
+      }
+    ],
+    "metadata": {
+      "totalCreatives": 10,
+      "filteredCreatives": 5,
+      "platform": "meta",
+      "sortBy": null,
+      "order": null
+    }
+  }
+}

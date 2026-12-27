@@ -1,0 +1,140 @@
+{
+  "success": true,
+  "data": {
+    "summary": "Winning creatives meet both targets at higher spend. Review creatives missing both targets before committing more budget. Test a gradual increase where both targets hold at lower spend. Defer decisions on creatives below the evidence threshold.",
+    "insights": [
+      {
+        "creativeId": "CR-001",
+        "priority": "medium",
+        "evidence": {
+          "roas": 5.6,
+          "cpa": 15
+        },
+        "classification": "winning",
+        "observation": "Both targets met above the scaling ceiling",
+        "recommendation": "Protect the baseline and test a small increase against an unchanged audience."
+      },
+      {
+        "creativeId": "CR-002",
+        "priority": "high",
+        "evidence": {
+          "roas": 1.75,
+          "cpa": 48
+        },
+        "classification": "underperforming",
+        "observation": "ROAS below target. CPA above target",
+        "recommendation": "Reduce exposure and retest with a product-led opening."
+      },
+      {
+        "creativeId": "CR-005",
+        "priority": "high",
+        "evidence": {
+          "roas": 6.38,
+          "cpa": 13.33
+        },
+        "classification": "scaling_opportunity",
+        "observation": "Both targets met at or below the scaling ceiling",
+        "recommendation": "Test a gradual increase while watching acquisition costs for deterioration."
+      },
+      {
+        "creativeId": "CR-008",
+        "priority": "low",
+        "evidence": {
+          "roas": 0,
+          "cpa": null
+        },
+        "classification": "insufficient_data",
+        "observation": "Below minimum impressions. Below minimum evaluation spend",
+        "recommendation": "Collect more impressions and spend history before judging efficiency."
+      },
+      {
+        "creativeId": "CR-010",
+        "priority": "medium",
+        "evidence": {
+          "roas": 3.34,
+          "cpa": 25.45
+        },
+        "classification": "winning",
+        "observation": "Both targets met above the scaling ceiling",
+        "recommendation": "Protect the baseline and test a small increase against an unchanged audience."
+      }
+    ],
+    "budgetRecommendations": [
+      {
+        "creativeId": "CR-001",
+        "priority": "medium",
+        "evidence": {
+          "roas": 5.6,
+          "cpa": 15
+        },
+        "currentSpend": 1500,
+        "action": "gradual_test",
+        "rationale": "Both targets met above the scaling ceiling",
+        "confidence": "medium"
+      },
+      {
+        "creativeId": "CR-002",
+        "priority": "high",
+        "evidence": {
+          "roas": 1.75,
+          "cpa": 48
+        },
+        "currentSpend": 1200,
+        "action": "reduce",
+        "rationale": "ROAS below target. CPA above target",
+        "confidence": "medium"
+      },
+      {
+        "creativeId": "CR-005",
+        "priority": "high",
+        "evidence": {
+          "roas": 6.38,
+          "cpa": 13.33
+        },
+        "currentSpend": 200,
+        "action": "gradual_test",
+        "rationale": "Both targets met at or below the scaling ceiling",
+        "confidence": "medium"
+      },
+      {
+        "creativeId": "CR-008",
+        "priority": "low",
+        "evidence": {
+          "roas": 0,
+          "cpa": null
+        },
+        "currentSpend": 15,
+        "action": "hold",
+        "rationale": "Below minimum impressions. Below minimum evaluation spend",
+        "confidence": "low"
+      },
+      {
+        "creativeId": "CR-010",
+        "priority": "medium",
+        "evidence": {
+          "roas": 3.34,
+          "cpa": 25.45
+        },
+        "currentSpend": 1400,
+        "action": "gradual_test",
+        "rationale": "Both targets met above the scaling ceiling",
+        "confidence": "medium"
+      }
+    ],
+    "risks": [
+      "Changes are hypotheses. Monitor cost and return as delivery changes. Revenue does not measure profit."
+    ],
+    "metadata": {
+      "mode": "mock",
+      "promptVersion": "analysis-v2"
+    },
+    "thresholds": {
+      "targetRoas": 3,
+      "targetCpa": 30,
+      "minImpressions": 1000,
+      "minEvaluationSpend": 100,
+      "scalingSpendCeiling": 250
+    },
+    "notice": "Budget changes are hypotheses. Monitor spend, CPA and ROAS. Revenue is not profit."
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "success": true,
+  "data": {
+    "summary": "The objective is to improve return on ad spend while reducing acquisition costs. Historical results favor monitored, gradual scaling for creatives meeting both targets, while weak performance warrants reduced exposure and insufficient data warrants waiting. These are directional decisions based on historical performance, not guarantees.",
+    "insights": [
+      {
+        "creativeId": "CR-001",
+        "priority": "high",
+        "evidence": {
+          "roas": 5.6,
+          "cpa": 15
+        },
+        "classification": "winning",
+        "observation": "Both targets met above the scaling ceiling",
+        "recommendation": "Test a gradual increase while watching acquisition costs for deterioration."
+      },
+      {
+        "creativeId": "CR-002",
+        "priority": "high",
+        "evidence": {
+          "roas": 1.75,
+          "cpa": 48
+        },
+        "classification": "underperforming",
+        "observation": "ROAS below target. CPA above target",
+        "recommendation": "Reduce exposure and retest with a product-led opening."
+      },
+      {
+        "creativeId": "CR-005",
+        "priority": "medium",
+        "evidence": {
+          "roas": 6.38,
+          "cpa": 13.33
+        },
+        "classification": "scaling_opportunity",
+        "observation": "Both targets met at or below the scaling ceiling",
+        "recommendation": "Test a gradual increase while watching acquisition costs for deterioration."
+      },
+      {
+        "creativeId": "CR-008",
+        "priority": "low",
+        "evidence": {
+          "roas": 0,
+          "cpa": null
+        },
+        "classification": "insufficient_data",
+        "observation": "Below minimum impressions. Below minimum evaluation spend",
+        "recommendation": "Collect more impressions and spend history before judging efficiency."
+      },
+      {
+        "creativeId": "CR-010",
+        "priority": "medium",
+        "evidence": {
+          "roas": 3.34,
+          "cpa": 25.45
+        },
+        "classification": "winning",
+        "observation": "Both targets met above the scaling ceiling",
+        "recommendation": "Test a gradual increase while watching acquisition costs for deterioration."
+      }
+    ],
+    "budgetRecommendations": [
+      {
+        "creativeId": "CR-001",
+        "priority": "high",
+        "evidence": {
+          "roas": 5.6,
+          "cpa": 15
+        },
+        "currentSpend": 1500,
+        "action": "gradual_test",
+        "rationale": "Both targets met above the scaling ceiling",
+        "confidence": "high"
+      },
+      {
+        "creativeId": "CR-002",
+        "priority": "high",
+        "evidence": {
+          "roas": 1.75,
+          "cpa": 48
+        },
+        "currentSpend": 1200,
+        "action": "reduce",
+        "rationale": "ROAS below target. CPA above target",
+        "confidence": "high"
+      },
+      {
+        "creativeId": "CR-005",
+        "priority": "medium",
+        "evidence": {
+          "roas": 6.38,
+          "cpa": 13.33
+        },
+        "currentSpend": 200,
+        "action": "gradual_test",
+        "rationale": "Both targets met at or below the scaling ceiling",
+        "confidence": "medium"
+      },
+      {
+        "creativeId": "CR-008",
+        "priority": "low",
+        "evidence": {
+          "roas": 0,
+          "cpa": null
+        },
+        "currentSpend": 15,
+        "action": "hold",
+        "rationale": "Below minimum impressions. Below minimum evaluation spend",
+        "confidence": "low"
+      },
+      {
+        "creativeId": "CR-010",
+        "priority": "medium",
+        "evidence": {
+          "roas": 3.34,
+          "cpa": 25.45
+        },
+        "currentSpend": 1400,
+        "action": "gradual_test",
+        "rationale": "Both targets met above the scaling ceiling",
+        "confidence": "high"
+      }
+    ],
+    "risks": [
+      "Fact: Historical performance does not establish profitability, and revenue alone is not a profit measure.",
+      "Fact: Results may change with audience, delivery, or market conditions; no funding availability is assumed.",
+      "Test hypothesis: Gradual scaling may preserve strong performance, but acquisition costs could worsen as exposure changes.",
+      "Test hypothesis: A controlled creative retest may help address weak results; its outcome is unknown."
+    ],
+    "metadata": {
+      "mode": "live",
+      "promptVersion": "analysis-v2"
+    },
+    "thresholds": {
+      "targetRoas": 3,
+      "targetCpa": 30,
+      "minImpressions": 1000,
+      "minEvaluationSpend": 100,
+      "scalingSpendCeiling": 250
+    },
+    "notice": "Budget changes are hypotheses. Monitor spend, CPA and ROAS. Revenue is not profit."
+  }
+}
